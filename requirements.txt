@@ -10,3 +10,9 @@ jinja2>=3.1.0,<4.0.0
 
 # HTTP 客户端
 httpx>=0.25.0,<1.0.0
+
+# Milvus Lite 兼容修复：setuptools>=82.0.0 移除了 pkg_resources，
+# 而 pymilvus[milvus_lite] 依赖的 milvus_lite 内部使用了 pkg_resources。
+# 固定 setuptools 版本以确保兼容性，直到上游修复此依赖问题。
+# 详见: https://github.com/lxfight/astrbot_plugin_mnemosyne/issues/124
+setuptools>=68.0.0,<82.0.0
